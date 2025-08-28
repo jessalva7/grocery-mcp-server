@@ -1,0 +1,149 @@
+{
+  "mappings": {
+    "_routing": {
+      "required": true 
+    },
+    "properties": {
+      "name": {
+        "type": "text",
+        "analyzer": "standard",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "name_embedding": {
+        "type": "dense_vector",
+        "dims": 128
+      },
+      "brand": {
+        "type": "keyword",
+        "index": true
+      },
+      "brand_embedding": {
+        "type": "dense_vector",
+        "dims": 128
+      },
+      "description": {
+        "type": "text",
+        "analyzer": "standard"
+      },
+      "description_embedding": {
+        "type": "dense_vector",
+        "dims": 1024
+      },
+      "category": {
+        "type": "keyword",
+        "index": true
+      },
+      "categoryId": {
+        "type": "short"
+      },
+      "currentPrice": {
+        "type": "double"
+      },
+      "previousPrice": {
+        "type": "double"
+      },
+      "displayPrice": {
+        "type": "keyword",
+        "index": false
+      },
+      "memberOnlyPrice": {
+        "type": "double"
+      },
+      "pricePerUnit": {
+        "type": "keyword",
+        "index": false
+      },
+      "productUrl": {
+        "type": "keyword",
+        "index": false
+      },
+      "productImage": {
+        "type": "keyword",
+        "index": false
+      },
+      "packageSizing": {
+        "type": "keyword",
+        "index": true
+      },
+      "amount": {
+        "type": "keyword",
+        "index": false
+      },
+      "units": {
+        "type": "keyword",
+        "index": true
+      },
+      "promotions": {
+        "type": "text",
+        "analyzer": "standard"
+      },
+      "dealType": {
+        "type": "keyword",
+        "index": true
+      },
+      "dealText": {
+        "type": "text",
+        "analyzer": "standard"
+      },
+      "dealPrice": {
+        "type": "double"
+      },
+      "isSponsored": {
+        "type": "boolean"
+      },
+      "inventoryStatus": {
+        "type": "keyword",
+        "index": true
+      },
+      "productVendor": {
+        "type": "keyword",
+        "index": true
+      },
+      "environmentalFees": {
+        "type": "double"
+      },
+      "priceRange": {
+        "type": "keyword",
+        "index": true
+      },
+      "hasDiscount": {
+        "type": "boolean"
+      },
+      "discountPercentage": {
+        "type": "double"
+      },
+      "indexedAt": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      }
+    }
+  },
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "analyzer": {
+        "product_analyzer": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "stop",
+            "stemmer"
+          ]
+        }
+      },
+      "filter": {
+        "stemmer": {
+          "type": "stemmer",
+          "language": "english"
+        }
+      }
+    }
+  }
+}

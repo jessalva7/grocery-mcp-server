@@ -1,0 +1,5 @@
+elasticsearch==8.19.2
+pandas==2.0.3
+numpy==1.24.3
+redis==5.0.1
+redis-py-cluster==2.1.3

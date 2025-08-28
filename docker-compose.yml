@@ -1,0 +1,50 @@
+version: "3.8"
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.2-arm64 # Use an appropriate version
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false # Disable security for simplicity in development
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g # Adjust memory as needed
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data # Persist data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'curl -s http://localhost:9200/_cluster/health | grep -q ''"status":"green"''',
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+    networks:
+      - redis-cluster
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: redis-server --appendonly yes
+    ports:
+      - "7001:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - redis-cluster
+
+volumes:
+  esdata:
+    driver: local
+  redis-data:
+    driver: local
+
+networks:
+  redis-cluster:
+    driver: bridge

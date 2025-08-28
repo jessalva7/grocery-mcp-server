@@ -1,0 +1,224 @@
+{
+  "unified_grocery_schema": {
+    "description": "Unified schema for all grocery data files (2023 and 2025 formats)",
+    "fields": [
+      {
+        "name": "productId",
+        "type": "string",
+        "required": true,
+        "mapping": {
+          "2025_files": "productId",
+          "2023_files": "Product ID"
+        }
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "mapping": {
+          "2025_files": "title",
+          "2023_files": "Name"
+        }
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "brand",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "description",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "category",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": null,
+          "2023_files": "Category"
+        }
+      },
+      {
+        "name": "currentPrice",
+        "type": "decimal",
+        "required": true,
+        "mapping": {
+          "2025_files": "pricing.price",
+          "2023_files": "Current Price"
+        }
+      },
+      {
+        "name": "previousPrice",
+        "type": "decimal",
+        "required": false,
+        "mapping": {
+          "2025_files": "pricing.wasPrice",
+          "2023_files": "Previous Price"
+        }
+      },
+      {
+        "name": "displayPrice",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "pricing.displayPrice",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "memberOnlyPrice",
+        "type": "decimal",
+        "required": false,
+        "mapping": {
+          "2025_files": "pricing.memberOnlyPrice",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "pricePerUnit",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": null,
+          "2023_files": "Price Per Each"
+        }
+      },
+      {
+        "name": "productUrl",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "link",
+          "2023_files": "Product URL"
+        }
+      },
+      {
+        "name": "productImage",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "productImage",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "packageSizing",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "packageSizing",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "amount",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": null,
+          "2023_files": "Amount"
+        }
+      },
+      {
+        "name": "units",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "uom",
+          "2023_files": "Units"
+        }
+      },
+      {
+        "name": "promotions",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "promotions",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "dealType",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "deal.type",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "dealText",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "deal.text",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "dealPrice",
+        "type": "decimal",
+        "required": false,
+        "mapping": {
+          "2025_files": "deal.dealPrice",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "isSponsored",
+        "type": "boolean",
+        "required": false,
+        "mapping": {
+          "2025_files": "isSponsored",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "inventoryStatus",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "inventoryIndicator.text",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "productVendor",
+        "type": "string",
+        "required": false,
+        "mapping": {
+          "2025_files": "productVendor",
+          "2023_files": null
+        }
+      },
+      {
+        "name": "environmentalFees",
+        "type": "decimal",
+        "required": false,
+        "mapping": {
+          "2025_files": "pricing.ehfTotal",
+          "2023_files": null
+        }
+      }
+    ],
+    "transformation_rules": {
+      "price_normalization": "Remove currency symbols and convert to decimal",
+      "boolean_conversion": "Convert string 'true'/'false' to boolean",
+      "null_handling": "Empty strings and 'null' values should be converted to null",
+      "date_format": "ISO 8601 format for any date fields"
+    },
+    "file_detection": {
+      "2023_format": "Contains columns: Name, Current Price, Previous Price, Category",
+      "2025_format": "Contains columns: productId, brand, title, pricing.price"
+    }
+  }
+}
